@@ -38,11 +38,11 @@ public class Livro {
     }
 
     //atualiza andamento da leitura
-    public void atualizarPagina(int paginaAtual){
-        if (paginaAtual > 0 && paginaAtual <= totalPaginas){
-            this.paginaAtual = paginaAtual;
+    public void atualizarPagina(int pagina){
+        if (pagina < 0 || pagina > totalPaginas){
+            throw new IllegalArgumentException("Página inválida. A página deve estar entre 0 e " + totalPaginas + ".");
         } else {
-            throw new IllegalArgumentException("Página inválida. A página atual deve estar entre 1 e " + totalPaginas + ".");
+            this.paginaAtual = pagina;
         }
 }       
 
@@ -54,8 +54,8 @@ public class Livro {
 
     @Override
     public String toString(){
-        return titulo + " - Autor: " + autor + " - Total de Páginas: " + totalPaginas + " - Página Atual: " + paginaAtual + 
-        " - Progresso; " + calcularProgresso() + "%";
+        return String.format("%s - Autor: %s - Total de Páginas: %d - Página Atual: %d" +
+        "- Progresso: %.2f%%", titulo, autor, totalPaginas, paginaAtual, calcularProgresso());
     }
 
 

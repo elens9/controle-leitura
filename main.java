@@ -9,7 +9,7 @@ System.out.println(livro1.toString());
 System.out.println(livro2.toString());
 
 //atualizando página atual do livro1
-livro1.atualizarPagina(69);
+livro1.atualizarPagina(25);
 System.out.println("Página atual do livro 1: " + livro1.getPaginaAtual());
 
 //calculando progresso do livro1
