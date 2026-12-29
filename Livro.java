@@ -7,6 +7,7 @@ public class Livro {
     private Status status;
 
 
+
     public Livro(String titulo, String autor, int totalPaginas)
     {
         this.titulo = titulo;
