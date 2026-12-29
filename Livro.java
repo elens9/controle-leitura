@@ -36,11 +36,26 @@ public class Livro {
     public int getPaginaAtual(){
         return paginaAtual;
     }
-             
+
+    //atualiza andamento da leitura
+    public void atualizarPagina(int paginaAtual){
+        if (paginaAtual > 0 && paginaAtual <= totalPaginas){
+            this.paginaAtual = paginaAtual;
+        } else {
+            throw new IllegalArgumentException("Página inválida. A página atual deve estar entre 1 e " + totalPaginas + ".");
+        }
+}       
+
+    public double calcularProgresso(){
+        double porcentagem = (double)(paginaAtual * 100) / totalPaginas;
+        return porcentagem;
+        
+    }
 
     @Override
     public String toString(){
-        return titulo + " - Autor: " + autor + " - Total de Páginas: " + totalPaginas + " - Página Atual: " + paginaAtual;
+        return titulo + " - Autor: " + autor + " - Total de Páginas: " + totalPaginas + " - Página Atual: " + paginaAtual + 
+        " - Progresso; " + calcularProgresso() + "%";
     }
 
 
