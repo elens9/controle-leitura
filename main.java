@@ -4,16 +4,19 @@ public static void main(String[] args) {
     Livro livro2 = new Livro("O Senhor dos Anéis: As Duas Torres", "J. R. R. Tolkien",
      464);
 
-//imprimindo os livros
-System.out.println(livro1.toString());
-System.out.println(livro2.toString());
 
-//atualizando página atual do livro1
+//atualizando página atual
 livro1.atualizarPagina(25);
-System.out.println("Página atual do livro 1: " + livro1.getPaginaAtual());
+livro2.atualizarPagina(60);
+
+//abandonado livro
+livro1.abandonar();
 
 //calculando progresso do livro1
 System.out.printf("Progresso do livro 1: %.2f%% ", livro1.calcularProgresso());
+
+
+//imprimindo os livros
+System.out.println(livro1);
+System.out.println(livro2);
 }
-
-

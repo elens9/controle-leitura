@@ -4,6 +4,8 @@ public class Livro {
     private int totalPaginas;
     private int paginaAtual;
 
+    private Status status;
+
 
     public Livro(String titulo, String autor, int totalPaginas)
     {
@@ -11,6 +13,7 @@ public class Livro {
         this.autor = autor;
         this.totalPaginas = totalPaginas;
         this.paginaAtual = 0;
+        this.status = Status.QUERO_LER;
     }
 
     public String getTitulo(){
@@ -37,6 +40,10 @@ public class Livro {
         return paginaAtual;
     }
 
+    public Status getStatus(){
+        return status;
+    }
+
     //atualiza andamento da leitura
     public void atualizarPagina(int pagina){
         if (pagina < 0 || pagina > totalPaginas){
@@ -44,18 +51,37 @@ public class Livro {
         } else {
             this.paginaAtual = pagina;
         }
-}       
 
+        //atualizando status da leitura
+        if (paginaAtual == 0) {
+            status = Status.QUERO_LER;
+        } else if (paginaAtual == totalPaginas) {
+            status = Status.LIDO;
+        } else {
+            status = Status.LENDO;
+        }
+    }
+
+    //classificando livro como abandonado
+    public void abandonar(){
+        if(status != Status.LENDO){
+            throw new IllegalStateException("Apenas livros classificados como 'LENDO' podem ser abandonados!");
+        } else{
+            status = Status.ABANDONADO;
+        }
+    }
+
+
+    //calculando porcentagem de leitura
     public double calcularProgresso(){
         double porcentagem = (double)(paginaAtual * 100) / totalPaginas;
-        return porcentagem;
-        
+        return porcentagem; 
     }
 
     @Override
     public String toString(){
         return String.format("%s - Autor: %s - Total de Páginas: %d - Página Atual: %d" +
-        "- Progresso: %.2f%%", titulo, autor, totalPaginas, paginaAtual, calcularProgresso());
+        " - Progresso: %.2f%% - Status: %s", titulo, autor, totalPaginas, paginaAtual, calcularProgresso(), status.getDescricao());
     }
 
 
